@@ -1,1 +1,27 @@
-<p>home works!</p>
+<ng-container *ngIf=tasks!=undefined; else loadingTasks>
+    <ng-container *ngIf=tasks.length>0;else noTasks>
+
+        <ng-container *ngFor="let task of tasks">
+            <ng-container *ngIf="task.status=='pending'">
+                <p>{{task.title}}</p>
+            </ng-container>
+            <ng-container [ngSwitch]="task.status">
+                <span *ngSwitchCase="'in-progress'">En proceso</span>
+                <span *ngSwitchCase="'completed'">Completada</span>
+                <span *ngSwitchCase="'pending'">Pendiente</span>
+            </ng-container>
+        </ng-container>
+    </ng-container>
+</ng-container>
+
+<ng-template #loadingTasks>
+    <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</ng-template>
+
+<ng-template #noTasks>
+    <div class="alert alert-danger" role="alert">
+        A simple danger alert—check it out!
+    </div>
+</ng-template>
