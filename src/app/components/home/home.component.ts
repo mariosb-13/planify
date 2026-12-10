@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Task } from '../../models/Task';
+import { EstadoPipe } from '../../pipes/estado.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule],
+  imports: [CommonModule,EstadoPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

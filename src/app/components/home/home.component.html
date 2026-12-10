@@ -1,27 +1,40 @@
-<ng-container *ngIf=tasks!=undefined; else loadingTasks>
-    <ng-container *ngIf=tasks.length>0;else noTasks>
+<!--1º Forma-->
+@if (tasks.length>0) {
+<table class="table">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Fecha Expiracion</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
 
-        <ng-container *ngFor="let task of tasks">
-            <ng-container *ngIf="task.status=='pending'">
-                <p>{{task.title}}</p>
-            </ng-container>
-            <ng-container [ngSwitch]="task.status">
-                <span *ngSwitchCase="'in-progress'">En proceso</span>
-                <span *ngSwitchCase="'completed'">Completada</span>
-                <span *ngSwitchCase="'pending'">Pendiente</span>
-            </ng-container>
-        </ng-container>
-    </ng-container>
-</ng-container>
+        @for (task of tasks; track task.id; let idx = $index) {
+        <tr>
+            <td>Tarea {{idx+1}} {{task.title}}</td>
+            <td>{{task.description}}</td>
+            <td>{{task.priority}}</td>
+            <td class="badge"
+                [ngClass]="{'text-bg-danger':task.status=='pending','text-bg-primary':task.status=='in-progress','text-bg-success':task.status=='completed'}">
+                {{task.status | estado}}
+            </td>
+            <td>{{task.dueAt}}</td>
+            <td>Acciones</td>
 
-<ng-template #loadingTasks>
-    <div class="spinner-border" role="status">
-        <span class="visually-hidden">Loading...</span>
-    </div>
-</ng-template>
+        </tr>
 
-<ng-template #noTasks>
-    <div class="alert alert-danger" role="alert">
-        A simple danger alert—check it out!
-    </div>
-</ng-template>
+        }
+
+    </tbody>
+</table>
+
+
+}@else {
+<div class=" alert alert-warning" role="alert">
+    No existen tareas
+</div>
+}
