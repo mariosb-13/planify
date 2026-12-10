@@ -1,1 +1,57 @@
-<p>tasklist works!</p>
+<!--1º Forma-->
+@if (tasks.length>0) {
+<table class="table">
+    <thead class="table-active">
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Fecha Expiracion</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @for (task of tasks; track task.id) {
+        <tr>
+            <td>{{task.title | titlecase}}</td>
+            <td>{{task.description}}</td>
+            <td [ngClass]="{'bg-success-subtle':task.priority=='low','bg-warning-subtle':task.priority=='medium','bg-danger-subtle':task.priority=='high'}">
+                @if (task.status !== 'completed' && (task.priority === 'low' || task.priority === 'medium')) {
+                <i class="bi bi-arrow-up-circle-fill" aria-hidden="true"></i>
+                }
+                @if (task.status !== 'completed' && (task.priority === 'high' || task.priority === 'medium')) {
+                <i class="bi bi-arrow-down-circle-fill" aria-hidden="true"></i>
+                }
+                {{task.priority | prioridad}}
+            </td>
+            <td
+                [ngClass]="{'bg-danger-subtle':task.status=='pending','bg-warning-subtle':task.status=='in-progress','bg-success-subtle':task.status=='completed'}">
+                @if (task.status === 'pending') {
+                <i class="bi bi-play-fill" aria-hidden="true"></i>
+                }
+                @if (task.status === 'in-progress') {
+                <i class="bi bi-check-lg" aria-hidden="true"></i>
+                }
+                @if (task.status === 'completed') {
+                <i class="bi bi-arrow-return-right" aria-hidden="true"></i>
+                }
+                {{task.status | estado}}
+            </td>
+            <td>{{task.dueAt | date:'dd/MM/yyyy HH:mm:ss'}}</td>
+            <td><button class="bi-pencil-square"></button><button class="bi-trash"></button></td>
+
+        </tr>
+
+        }
+
+    </tbody>
+</table>
+
+
+}@else {
+<div class=" alert alert-warning" role="alert">
+    No existen tareas
+</div>
+}
