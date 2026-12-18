@@ -6,12 +6,12 @@ import { EstadoPipe } from '../../../pipes/estado.pipe';
 
 @Component({
   selector: 'app-tasklist',
-  imports: [CommonModule,EstadoPipe, PrioridadPipe],
+  imports: [CommonModule, EstadoPipe, PrioridadPipe],
   templateUrl: './tasklist.component.html',
   styleUrl: './tasklist.component.css'
 })
 export class TasklistComponent {
-tasks: Task[] = [
+  tasks: Task[] = [
     {
       id: 'task-001',
       title: 'Preparar presentación de Angular',
@@ -43,7 +43,7 @@ tasks: Task[] = [
       id: 'task-004',
       title: 'Preparar examen trimestral',
       description: 'Diseñar preguntas sobre componentes, servicios y formularios reactivos.',
-      priority: 'high',
+      priority: 'medium',
       status: 'pending',
       createdAt: '2026-04-07T11:15:00',
       dueAt: '2026-04-15T09:00:00'
@@ -58,4 +58,48 @@ tasks: Task[] = [
       dueAt: '2026-04-12T20:00:00'
     }
   ];
+
+  //Copia array original
+  filterTasks = structuredClone(this.tasks)
+
+  /**
+   * Método para subir la prioridad de una tarea
+   * @param task 
+   */
+  subirPrioridad(task: Task) {
+    switch (task.priority) {
+      case 'medium':
+        task.priority = 'high'
+        break;
+      case 'low':
+        task.priority = 'medium'
+        break;
+    }
+  }
+
+  /**
+   * Método para bajar la prioridad de una tarea
+   * @param task 
+   */
+  bajarPrioridad(task: Task) {
+    switch (task.priority) {
+      case 'medium':
+        task.priority = 'low'
+        break;
+      case 'high':
+        task.priority = 'medium'
+        break;
+    }
+  }
+
+  buscarTarea(evento: Event) {
+    //Traemos la etiqueta del html del campo de busqueda y la parseamos a tipo input en este caso
+    const campoBusqueda = evento.target as HTMLInputElement;
+    // Extraemos el valor del input que pone el usuario
+    const valorBusqueda = campoBusqueda.value;
+
+
+    return this.filterTasks = this.tasks.filter((t: Task) => { return t.title.toLowerCase().includes(valorBusqueda.toLowerCase()) })
+
+  }
 }

@@ -1,3 +1,8 @@
+<div class="input-group mt-3 mb-3">
+  <input (keyup)="buscarTarea($event)" type="text" class="form-control" placeholder="Buscar Tarea" aria-label="Username" aria-describedby="addon-wrapping">
+</div>
+
+
 <!--1º Forma-->
 @if (tasks.length>0) {
 <table class="table">
@@ -7,22 +12,23 @@
             <th>Descripcion</th>
             <th>Prioridad</th>
             <th>Estado</th>
-            <th>Fecha Expiracion</th>
+            <th>Fecha Expiración</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
 
-        @for (task of tasks; track task.id) {
+        @for (task of filterTasks; track task.id) {
         <tr>
             <td>{{task.title | titlecase}}</td>
             <td>{{task.description}}</td>
-            <td [ngClass]="{'bg-success-subtle':task.priority=='low','bg-warning-subtle':task.priority=='medium','bg-danger-subtle':task.priority=='high'}">
-                @if (task.status !== 'completed' && (task.priority === 'low' || task.priority === 'medium')) {
-                <i class="bi bi-arrow-up-circle-fill" aria-hidden="true"></i>
+            <td
+                [ngClass]="{'bg-success-subtle':task.priority=='low','bg-warning-subtle':task.priority=='medium','bg-danger-subtle':task.priority=='high'}">
+                @if (task.priority === 'low' || task.priority === 'medium') {
+                <span (click)="subirPrioridad(task)" class="bi bi-arrow-up-circle-fill" aria-hidden="true"></span>
                 }
-                @if (task.status !== 'completed' && (task.priority === 'high' || task.priority === 'medium')) {
-                <i class="bi bi-arrow-down-circle-fill" aria-hidden="true"></i>
+                @if (task.priority === 'high' || task.priority === 'medium') {
+                <span (click)="bajarPrioridad(task)" class="bi bi-arrow-down-circle-fill" aria-hidden="true"></span>
                 }
                 {{task.priority | prioridad}}
             </td>
@@ -40,7 +46,8 @@
                 {{task.status | estado}}
             </td>
             <td>{{task.dueAt | date:'dd/MM/yyyy HH:mm:ss'}}</td>
-            <td><button class="bi-pencil-square"></button><button class="bi-trash"></button></td>
+            <td><button class="btn btn-primary bi-pencil-square"></button><button
+                    class="btn btn-danger bi-trash"></button></td>
 
         </tr>
 
